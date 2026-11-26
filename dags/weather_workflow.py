@@ -10,7 +10,7 @@ from src.database import load_weather_to_postgres
 @dag(
     dag_id="weather_workflow",
     start_date=datetime(2026, 1, 1),
-    schedule=None,
+    schedule="@hourly",
     catchup=False,
     default_args={
         "retries":2,
